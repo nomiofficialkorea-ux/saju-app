@@ -2,6 +2,8 @@
 
 무료 맛보기(사주팔자 8글자·오행·오늘의 운세·2027 키워드) + 유료 상세 리포트(2027 월별 6,900원 / 평생 풀이 9,900원) 구조의 모바일 우선 웹앱입니다.
 
+**지금은 무료 체험 버전(`FREE_MODE = true`)으로 배포되어 있습니다.** → <https://nomiofficialkorea-ux.github.io/saju-app/>
+
 ## 파일
 
 | 파일 | 설명 |
@@ -16,12 +18,22 @@
 ## 화면 주소
 
 - `#/home` 처음 · `#/form` 입력 · `#/result` 무료 결과
-- `#/buy/p2027`, `#/buy/plife` 결제 안내(약관 동의 체크·환불 기준 포함)
-- `#/report/p2027` 2027 월별 리포트(잠금) · `#/report/plife` 평생 리포트(잠금)
+- `#/buy/p2027`, `#/buy/plife` 결제 안내(약관 동의 체크·환불 기준 포함) — 무료 체험 버전에서는 '준비 중' 안내만 보여 줍니다
+- `#/report/p2027` 2027 월별 리포트(잠금) · `#/report/plife` 평생 리포트(잠금) — 무료 체험 버전에서는 '준비 중' 안내만 보여 줍니다
 - `#/terms` 이용약관 · `#/privacy` 개인정보처리방침 · `#/refund` 환불·취소 규정
-- `#/admin` 관리자(처음 비밀번호 **2027**, 안에서 변경)
+- `#/admin` 관리자(처음 비밀번호 **2027**, 안에서 변경) — 무료 체험 버전에서는 하단 링크를 숨기고 주소로 직접 들어갑니다
 
 모든 화면 하단에 사업자 정보(상호 노미(NOMI), 대표 강효진, 사업자등록번호 313-05-80642, 통신판매업신고번호 제2026-서울노원-1450호, 사업장 주소 서울특별시 노원구 노해로 501, 9층 44호, 고객센터 0505-300-0040, 이메일 nomi.official.korea@gmail.com)와 이용약관·환불 규정 링크가 고정으로 나옵니다.
+
+## 무료 체험 버전 모드
+
+`index.html` 스크립트의 `var FREE_MODE = true;`로 켜져 있습니다.
+
+- 홈·결과 화면의 유료 리포트 가격 자리에 **준비 중**이 표시됩니다.
+- `#/buy/...`, `#/report/...`에 들어가면 '유료 리포트는 준비 중' 안내와 무료 풀이로 가는 버튼만 보여 줍니다. 결제 링크를 누르거나 결제를 신청하거나 열람 코드를 입력하는 화면은 나오지 않습니다.
+- 하단 관리자 링크를 숨깁니다. (관리자 화면은 `#/admin` 주소로 직접 들어가면 그대로 쓸 수 있고, 설정·신청 내역은 그 기기의 브라우저 저장소에만 쌓입니다.)
+- 무료 풀이(사주팔자·오행 밸런스·오늘의 운세·2027년 키워드), 약관·환불·개인정보 화면, 사업자 정보는 유료 버전과 똑같이 그대로 보입니다.
+- **유료 판매를 시작할 때**: `FREE_MODE = false`로 바꿔 다시 올리고, 관리자(상품·결제)에서 결제 링크·계좌를 넣은 뒤 관리자 비밀번호를 바꾸세요.
 
 ## 관리자에서 하는 일
 
@@ -41,22 +53,14 @@
 - 코드 계산 규칙이 앱 안에 들어 있어, 마음먹고 뜯어보는 사람은 우회할 수 있습니다. 매출이 커지면 결제·코드 확인을 서버로 옮기는 것이 안전합니다.
 - 카드 자동 결제는 아직 없습니다. 지금은 결제 링크·계좌 입금 후 코드 발급 방식입니다.
 
-## GitHub Pages에 올리기 (실제 주소 만들기)
+## GitHub Pages 배포
 
-GitHub 앱 권한으로는 저장소를 새로 만들 수 없어, 저장소만 한 번 만들어 주시면 됩니다.
+공개 저장소 `nomiofficialkorea-ux/saju-app`의 `main` 브랜치에 올라가 있고, GitHub Pages(Deploy from a branch: `main` / `/ (root)`)로 열려 있습니다.
 
-1. <https://github.com/new> → Repository name `saju-app` → **Public** → Create repository
-2. 이 폴더에서 아래 두 줄 실행
-
-```bash
-git remote add origin https://github.com/nomiofficialkorea-ux/saju-app.git
-git push -u origin main
-```
-
-3. 저장소 → Settings → Pages → Source **Deploy from a branch** → Branch `main` / `/ (root)` → Save
-4. 1~2분 뒤 `https://nomiofficialkorea-ux.github.io/saju-app/` 에서 열립니다.
-
-> 이미 `git init`과 첫 커밋은 되어 있습니다.
+- 주소: <https://nomiofficialkorea-ux.github.io/saju-app/>
+- 수정 뒤 다시 올리기: 이 폴더에서 `git add -A && git commit -m "..." && git push`
+- Pages 설정: 저장소 → Settings → Pages → Source **Deploy from a branch** → Branch `main` / `/ (root)` → Save
+- `dev/`, `shots/`는 `.gitignore`에 있어 저장소에 올라가지 않습니다.
 
 ## 계산 기준
 
@@ -69,6 +73,7 @@ git push -u origin main
 
 ## 판매 전에 챙길 것
 
+- `index.html`의 `FREE_MODE`를 `false`로 바꿔 유료 버전으로 돌리고, 관리자 비밀번호(처음 2027)를 바꾸세요.
 - 사업자 정보(상호·대표·사업자등록번호·통신판매업신고번호·주소·연락처·이메일)와 이용약관·개인정보처리방침·환불 규정은 `index.html`의 `footer()`·`vTerms()`·`vPrivacy()`·`vRefund()`에 넣어 두었습니다. 사업자 정보가 바뀌면 이 네 곳을 함께 고치세요.
 - 결제 화면(`vBuy`)에는 디지털 콘텐츠 청약철회 제한 고지와 약관 동의 체크(필수)가 들어 있습니다.
 - "무조건 돈이 된다", "병이 낫는다" 같은 보장성·의료성 표현은 쓰지 않습니다. 풀이는 참고용이라는 문구를 화면에 넣어 두었습니다.
